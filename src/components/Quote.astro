@@ -4,6 +4,7 @@ import Logo from './Logo.astro';
 import countries from '../../public/api/countries.json';
 import { site } from '../data/site';
 import { products, extraQuoteOptions } from '../data/products';
+import { areca, arecaMinimum } from '../data/areca';
 import cakes from '../data/cakes';
 import pizzas from '../data/pizzas.json';
 import packaging from '../data/packaging.json';
@@ -21,7 +22,7 @@ const qty = [['1k', 'Under 1,000'], ['5k', '1,000 – 5,000'], ['25k', '5,000 �
   <div class="quote-copy">
     <div class="eyebrow">04 — GET A QUOTE</div>
     <h2>Tell us what you're packing.</h2>
-    <p class="quote-lede">Share a few details and we'll get back to you with the right box, size options and a price.</p>
+    <p class="quote-lede">Share a few details and we'll get back to you with size options and a price.</p>
 
     <div class="contact">
       <div class="who">
@@ -53,23 +54,26 @@ const qty = [['1k', 'Under 1,000'], ['5k', '1,000 – 5,000'], ['25k', '5,000 �
         <label for="q-product">What do you need?</label>
         <select id="q-product" name="product">
           <option value="">Choose a product</option>
-          {products.map((p) => <option value={p.id}>{p.title}</option>)}
+          {products.map((p) => <option value={p.id} data-moq={p.id === 'areca' ? arecaMinimum : undefined}>{p.title}</option>)}
           <option value="gifts">Gift bags</option>
           {extraQuoteOptions.map((o) => <option value={o.id}>{o.title}</option>)}
+          <optgroup label="Areca Leaf Plates">
+            {areca.map(item => <option value={item.id} data-moq={item.moq} data-quote-label={`Areca Leaf Plates — ${item.title}`}>{item.title}</option>)}
+          </optgroup>
           <optgroup label="Cake boxes">{cakes.map(cake => <option value={cake.id}>{cake.title}</option>)}</optgroup>
           {collections.map(c=><optgroup label={c.title}>{packaging.filter(p=>p.category===c.id).map(p=><option value={p.id}>{p.title}</option>)}</optgroup>)}
           <optgroup label="Pizza boxes">{pizzas.map(pizza => <option value={pizza.id}>{pizza.title}</option>)}</optgroup>
         </select>
       </div>
       <div class="field">
-        <label for="q-qty">Quantity</label>
+        <label for="q-qty">Quantity<span id="q-minimum"></span></label>
         <select id="q-qty" name="quantity">
           <option value="">Approximate pieces</option>
           {qty.map(([v, l]) => <option value={v}>{l}</option>)}
         </select>
       </div>
     </div>
-    <div class="field"><label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4" placeholder="Box size, print colours, delivery location…"></textarea></div>
+    <div class="field"><label for="q-msg">Anything else?</label><textarea id="q-msg" name="message" rows="4" placeholder="Size, print colours, delivery location…"></textarea></div>
     <div class="check"><input id="q-print" name="print_logo" type="checkbox" /><label for="q-print">Print my logo on the boxes</label></div>
     <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
     <button type="submit" class="btn btn-accent" id="form-submit">Request a quote <Icon name="arrow" /></button>
@@ -82,20 +86,44 @@ const qty = [['1k', 'Under 1,000'], ['5k', '1,000 – 5,000'], ['25k', '5,000 �
 </style>
 
 <script>
-  let cakeId = new URLSearchParams(window.location.search).get('cake') ?? new URLSearchParams(window.location.search).get('pizza') ?? new URLSearchParams(window.location.search).get('product');
+  const params = new URLSearchParams(window.location.search);
+  let productId = params.get('cake') ?? params.get('pizza') ?? params.get('product');
   const aliases = JSON.parse(document.getElementById('quote-form')?.dataset.productAliases ?? '{}');
-  if (cakeId && aliases[cakeId]) cakeId = aliases[cakeId];
+  if (productId && aliases[productId]) productId = aliases[productId];
   const productSelect = document.getElementById('q-product') as HTMLSelectElement | null;
-  if (cakeId && productSelect && [...productSelect.options].some(option => option.value === cakeId)) {
-    productSelect.value = cakeId;
+  if (productId && productSelect && [...productSelect.options].some(option => option.value === productId)) {
+    productSelect.value = productId;
   }
-  const containerId = new URLSearchParams(window.location.search).get('container');
+  const containerId = params.get('container');
   const containerOptions = JSON.parse(document.getElementById('quote-form')?.dataset.containerOptions ?? '{}');
   const message = document.getElementById('q-msg') as HTMLTextAreaElement | null;
-  if (cakeId === 'paper-food-containers' && containerId && containerOptions[containerId] && message && !message.value) {
+  if (productId === 'paper-food-containers' && containerId && containerOptions[containerId] && message && !message.value) {
     message.value = `Container option: ${containerOptions[containerId]}`;
   }
   const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  const quantity = document.getElementById('q-qty') as HTMLSelectElement;
+  const underMinimum = quantity.querySelector<HTMLOptionElement>('option[value="1k"]')!;
+  const minimumLabel = document.getElementById('q-minimum')!;
+  const printLogo = document.getElementById('q-print') as HTMLInputElement;
+  const updateQuantity = () => {
+    const minimum = Number(productSelect?.selectedOptions[0]?.dataset.moq);
+    const restricted = minimum === 1000;
+    if (restricted) {
+      if (quantity.value === underMinimum.value) quantity.value = '';
+      underMinimum.remove();
+    } else if (!underMinimum.isConnected) {
+      quantity.add(underMinimum, 1);
+    }
+    minimumLabel.textContent = restricted ? ` (minimum ${minimum.toLocaleString('en-IN')} units)` : '';
+    quantity.required = restricted;
+    printLogo.disabled = restricted;
+    printLogo.closest<HTMLElement>('.check')!.hidden = restricted;
+  };
+  updateQuantity();
+  productSelect?.addEventListener('change', updateQuantity);
+  window.addEventListener('pageshow', updateQuantity);
+  form?.addEventListener('reset', () => queueMicrotask(updateQuantity));
+
   const statusEl = document.getElementById('form-status');
   const submit = document.getElementById('form-submit') as HTMLButtonElement | null;
 
@@ -121,9 +149,10 @@ const qty = [['1k', 'Under 1,000'], ['5k', '1,000 – 5,000'], ['25k', '5,000 �
       const data = new FormData(form);
       for (const name of ['product', 'quantity']) {
         const select = form.elements.namedItem(name) as HTMLSelectElement;
-        data.set(name, select.value ? select.selectedOptions[0].text : 'Not specified');
+        const option = select.selectedOptions[0];
+        data.set(name, select.value ? (option.dataset.quoteLabel ?? option.text) : 'Not specified');
       }
-      data.set('print_logo', (form.elements.namedItem('print_logo') as HTMLInputElement).checked ? 'Yes' : 'No');
+      data.set('print_logo', !printLogo.disabled && printLogo.checked ? 'Yes' : 'No');
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },

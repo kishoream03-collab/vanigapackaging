@@ -1,0 +1,36 @@
+---
+interface Props { groups: readonly string[]; total: number; allLabel: string }
+const { groups, total, allLabel } = Astro.props;
+---
+<div class="cake-toolbar" id="collection">
+  <div class="cake-filter">
+    <label for="cake-category">Explore the collection</label>
+    <select id="cake-category">
+      <option value="all">{allLabel}</option>
+      {groups.map(group => <option>{group}</option>)}
+    </select>
+  </div>
+  <span class="cake-count" id="cake-count" aria-live="polite">{total} product listings</span>
+</div>
+<script>
+  const category = document.getElementById('cake-category') as HTMLSelectElement;
+  const applyCategory = () => {
+    let visible = 0;
+    document.querySelectorAll<HTMLElement>('.cake-item').forEach(item => {
+      item.hidden = category.value !== 'all' && category.value !== item.dataset.group && !(item.dataset.type ?? '').split('|').includes(category.value);
+      if (!item.hidden) visible++;
+    });
+    const count = document.getElementById('cake-count');
+    if (count) count.textContent = `${visible} product ${visible === 1 ? 'listing' : 'listings'}`;
+  };
+  const initial = new URLSearchParams(window.location.search).get('category');
+  if (initial && [...category.options].some(option => option.value === initial)) category.value = initial;
+  applyCategory();
+  category?.addEventListener('change', () => {
+    applyCategory();
+    const url = new URL(window.location.href);
+    if (category.value === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', category.value);
+    window.history.replaceState(null, '', url);
+  });
+</script>

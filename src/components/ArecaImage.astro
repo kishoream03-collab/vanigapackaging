@@ -1,0 +1,6 @@
+---
+import type { ArecaItem } from '../data/areca';
+interface Props { item: ArecaItem; eager?: boolean }
+const { item, eager = false } = Astro.props;
+---
+<img src={item.cover.preview} alt={item.cover.alt} width="500" height="500" loading={eager ? 'eager' : 'lazy'} />

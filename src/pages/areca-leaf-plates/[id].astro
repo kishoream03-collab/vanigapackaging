@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCarousel from '../../components/ProductCarousel.astro';
+import ArecaImage from '../../components/ArecaImage.astro';
+import { areca, arecaUrl, type ArecaItem } from '../../data/areca';
+import '../../styles/cakes.css';
+
+export function getStaticPaths() {
+  return areca.map(item => ({ params: { id: item.id }, props: { item } }));
+}
+interface Props { item: ArecaItem }
+const { item } = Astro.props;
+const related = areca.filter(p => p.id !== item.id)
+  .sort((a, b) => Number(b.group === item.group) - Number(a.group === item.group))
+  .slice(0, 3);
+const minimum = item.moq.toLocaleString('en-IN') + ' units';
+const round = item.group === 'Round plates' || item.kind === 'bowl';
+---
+<Base title={`${item.title} in Areca Leaf | Vaniga Packaging`} description={`Areca leaf ${item.title}, ${item.dimensions}. View specifications and request a quote for ${minimum} or more.`}>
+  <Header />
+  <main id="top" class="cake-shell">
+    <nav class="cake-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={arecaUrl}>Areca Leaf Plates</a><span>/</span><span>{item.title}</span></nav>
+    <a class="cake-back" href={arecaUrl}>← Back to Areca Leaf Plates</a>
+    <div class="cake-detail">
+      <div class="areca-gallery">
+        <ProductCarousel title={item.title} folder="areca" images={item.photos.map(photo => photo.image)} alts={item.photos.map(photo => photo.alt)} />
+        <p class="photo-note">AI-generated preview. The sleeve is a design concept. See the size guide for measurements.</p>
+      </div>
+      <div>
+        <div class="eyebrow">{item.group}</div>
+        <h1>{item.heading}</h1>
+        <dl>
+          <div><dt>Material</dt><dd>Areca palm leaf</dd></div>
+          <div><dt>Catalogue model</dt><dd>{item.model}</dd></div>
+          <div><dt>Dimensions</dt><dd>{item.dimensions}<br />{round ? 'Diameter × depth' : 'Length × width × depth'}</dd></div>
+          <div><dt>Minimum order quantity</dt><dd>{minimum}</dd></div>
+        </dl>
+        <p>Price on request</p>
+        <a href={`/?product=${item.id}#quote`} class="btn btn-accent">Get a quote for this {item.kind} <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <section class="cake-related" aria-labelledby="related-heading">
+      <h2 id="related-heading">More areca leaf tableware</h2>
+      <div class="cake-related-grid">
+        {related.map(product => (
+          <a href={product.href} class="cake-related-link">
+            <div class="cake-photo"><ArecaImage item={product} /></div>
+            <h3>{product.title}</h3><span>View product <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <a class="text-link" href={arecaUrl}>Browse all Areca Leaf Plates <Icon name="arrow" size={16} /></a>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .cake-detail .photo-note { font-size:13px; }
+  .areca-gallery { min-width:0; }
+  .areca-gallery :global(.cake-photo) { background:white; padding:0; aspect-ratio:1; min-height:0; }
+  .areca-gallery :global(.cake-gallery) { display:grid; grid-template-columns:repeat(5, minmax(0, 86px)); gap:8px; }
+  .areca-gallery :global(.cake-gallery button) { width:100%; height:auto; aspect-ratio:1; padding:2px; background:white; }
+</style>

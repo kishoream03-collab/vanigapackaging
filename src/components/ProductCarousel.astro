@@ -1,10 +1,10 @@
 ---
-interface Props { title: string; images: string[]; folder?: string; interactive?: boolean; }
-const {title, images, folder = 'cakes', interactive = false} = Astro.props;
+interface Props { title: string; images: string[]; alts?: string[]; folder?: string; interactive?: boolean; }
+const {title, images, alts, folder = 'cakes', interactive = false} = Astro.props;
 ---
 <section class="product-carousel" aria-label={`${title} photos`} aria-roledescription="carousel" data-title={title} data-interactive={interactive ? "true" : undefined}>
   <div class="cake-photo" tabindex="0" aria-label="Product photo. Use left and right arrow keys to change photos.">
-    <img data-carousel-image src={`/images/${folder}/${images[0]}`} alt={`${title}, photo 1 of ${images.length}`} width="500" height="500" />
+    <img data-carousel-image src={`/images/${folder}/${images[0]}`} alt={alts?.[0] ?? `${title}, photo 1 of ${images.length}`} width="500" height="500" />
   </div>
   <div class="carousel-controls">
     <button type="button" data-carousel-prev aria-label="Previous product photo" disabled={images.length < 2}>←</button>
@@ -13,7 +13,7 @@ const {title, images, folder = 'cakes', interactive = false} = Astro.props;
   </div>
   {images.length === 1 && <p class="carousel-single">One product photo available.</p>}
   <div class="cake-gallery" aria-label="Choose a product photo">
-    {images.map((image, i) => <button type="button" data-carousel-thumb data-src={`/images/${folder}/${image}`} aria-label={`Show ${title}, photo ${i + 1}`} aria-pressed={i === 0}><img src={`/images/${folder}/${image}`} alt={`${title}, view ${i + 1}`} width="125" height="125" loading="lazy" /></button>)}
+    {images.map((image, i) => <button type="button" data-carousel-thumb data-alt={alts?.[i]} data-src={`/images/${folder}/${image}`} aria-label={`Show ${title}, photo ${i + 1}`} aria-pressed={i === 0}><img src={`/images/${folder}/${image}`} alt={alts?.[i] ?? `${title}, view ${i + 1}`} width="125" height="125" loading="lazy" /></button>)}
   </div>
 </section>
 <script>
@@ -41,7 +41,7 @@ const {title, images, folder = 'cakes', interactive = false} = Astro.props;
       index = (next + thumbs.length) % thumbs.length;
       if (image) {
         image.src = thumbs[index].dataset.src!;
-        image.alt = `${carousel.dataset.title}, photo ${index + 1} of ${thumbs.length}`;
+        image.alt = thumbs[index].dataset.alt ?? `${carousel.dataset.title}, photo ${index + 1} of ${thumbs.length}`;
       }
       if (count) count.textContent = `${index + 1} / ${thumbs.length}`;
       thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === index)));

@@ -35,10 +35,16 @@ foreach ($countries as $option) {
 if ($country === null) respond(422, 'Please choose your country and phone code.');
 if ($name === '' || $phone === '' || preg_match('/[\r\n]/', $name . $phone . $email)) respond(422, 'Please enter your name and phone number.');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(422, 'Please enter a valid email address.');
+$product = field('product', 300);
+$quantity = field('quantity', 100);
+// The quote form posts the selected option labels, including the Areca collection prefix.
+if (str_starts_with($product, 'Areca Leaf Plates') && !in_array($quantity, ['1,000 – 5,000', '5,000 – 25,000', '25,000+'], true)) {
+    respond(422, 'Please choose at least 1,000 units for Areca Leaf Plates.');
+}
 $details = [
     'Name' => $name, 'Business' => field('business', 300), 'Country' => $country['name'], 'Phone code' => $country['dialCode'], 'Phone' => $phone,
-    'Email' => $email, 'Product' => field('product', 300),
-    'Quantity' => field('quantity', 100), 'Print logo' => field('print_logo', 20),
+    'Email' => $email, 'Product' => $product,
+    'Quantity' => $quantity, 'Print logo' => field('print_logo', 20),
     'Message' => field('message', 8000),
 ];
 $configPath = dirname(__DIR__, 2) . '/vaniga-quote-config.php';

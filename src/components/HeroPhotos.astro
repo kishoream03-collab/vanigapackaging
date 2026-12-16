@@ -1,4 +1,5 @@
 ---
+import { arecaCover } from '../data/areca';
 import cakes from '../data/cakes';
 import pizzas from '../data/pizzas.json';
 import packaging from '../data/packaging.json';
@@ -7,6 +8,7 @@ import packaging from '../data/packaging.json';
 const families = [
   cakes.map(p => ({ src: `/images/cakes/${p.image}`, title: p.title })),
   pizzas.map(p => ({ src: `/images/pizza/${p.image}`, title: p.title })),
+  [{ src: arecaCover.preview, title: 'Areca Leaf Plates' }],
   ...['burger', 'rolls', 'eco', 'cartons'].map(category =>
     packaging.filter(p => p.category === category).map(p => ({
       src: `/images/packaging/${p.image}`, title: p.title,

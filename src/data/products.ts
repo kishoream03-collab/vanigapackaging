@@ -45,6 +45,12 @@ export const products: Product[] = [
     chips: ['Mono cartons', 'Pharmaceutical cartons', 'Corrugated mailers', 'Cardboard packaging boxes'],
     aria: 'Enquire about mono cartons and corrugated boxes',
   },
+  {
+    id: 'areca', index: '07', tag: 'TABLEWARE', title: 'Areca Leaf Plates',
+    blurb: 'Round, square and rectangular areca leaf plates in sizes from 6″ to 12″, plus a deep bowl.',
+    chips: [],
+    aria: 'Enquire about Areca Leaf Plates',
+  },
 ];
 
 export const extraQuoteOptions = [{ id: 'tissues', title: 'Tissues & napkins' }];

@@ -20,7 +20,7 @@ export const nav = [
 
 export const marquee = [
   'Cake boxes', 'Pizza boxes', 'Biryani boxes', 'Fried chicken boxes', 'Burger boxes',
-  'Shawarma & kati roll boxes', 'Mono cartons', 'Bagasse containers', 'Clamshells',
+  'Shawarma & kati roll boxes', 'Mono cartons', 'Bagasse containers', 'Areca Leaf Plates', 'Clamshells',
 ];
 
 export const industries: { label: string; description: string; href: string }[] = [

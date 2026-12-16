@@ -14,7 +14,7 @@ import { site, nav } from '../data/site';
     <span class="brand-tag">PACKAGING</span>
   </a>
   <nav class="nav" aria-label="Main">
-    {nav.map((n) => n.label === 'Products' ? <details class="products-menu"><summary>Products</summary><div class="products-menu-links"><a href="/packaging/">All packaging</a><a href="/cake-box.html">Cake boxes</a><a href="/pizza-box.html">Pizza boxes</a>{['burger','rolls','eco','cartons','gifts'].map(id=><a href={`/packaging/${id}/`}>{({burger:'Burger, chicken & snacks',rolls:'Roll, biryani & meal boxes',eco:'Sugarcane bagasse packaging',cartons:'Cartons & corrugated',gifts:'Gift bags'})[id]}</a>)}</div></details> : <a href={`/${n.href}`}>{n.label}</a>)}
+    {nav.map((n) => n.label === 'Products' ? <details class="products-menu"><summary>Products</summary><div class="products-menu-links"><a href="/packaging/">All packaging</a><a href="/cake-box.html">Cake boxes</a><a href="/pizza-box.html">Pizza boxes</a><a href="/areca-leaf-plates.html">Areca Leaf Plates</a>{['burger','rolls','eco','cartons','gifts'].map(id=><a href={`/packaging/${id}/`}>{({burger:'Burger, chicken & snacks',rolls:'Roll, biryani & meal boxes',eco:'Sugarcane bagasse packaging',cartons:'Cartons & corrugated',gifts:'Gift bags'})[id]}</a>)}</div></details> : <a href={`/${n.href}`}>{n.label}</a>)}
   </nav>
   <div class="header-cta">
     <a href={site.phoneHref} class="header-phone"><Icon name="phone" stroke={1.8} />{site.phone}</a>
@@ -24,7 +24,7 @@ import { site, nav } from '../data/site';
     </button>
   </div>
   <div class="mobile-nav" id="mobile-nav">
-    {nav.map((n) => <><a href={`/${n.href}`}>{n.label}</a>{n.label === 'Products' && <><a href="/cake-box.html" class="mobile-cake-link">Cake boxes</a><a href="/pizza-box.html" class="mobile-cake-link">Pizza boxes</a></>}</>)}
+    {nav.map((n) => <><a href={`/${n.href}`}>{n.label}</a>{n.label === 'Products' && <><a href="/cake-box.html" class="mobile-cake-link">Cake boxes</a><a href="/pizza-box.html" class="mobile-cake-link">Pizza boxes</a><a href="/areca-leaf-plates.html" class="mobile-cake-link">Areca Leaf Plates</a></>}</>)}
     <a href="/#quote" class="btn btn-accent">Get a quote <Icon name="arrow" /></a>
   </div>
 </header>

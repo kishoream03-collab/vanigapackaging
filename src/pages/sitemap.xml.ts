@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { areca, arecaUrl } from '../data/areca';
 import cakes from '../data/cakes';
 import pizzas from '../data/pizzas.json';
 import products from '../data/packaging.json';
@@ -16,6 +17,7 @@ export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/', '/cake-box.html', '/pizza-box.html', '/packaging/',
     ...collections.map(collection => `/packaging/${collection.id}/`),
+    arecaUrl, ...areca.map(item => item.href),
     ...cakes.map(cake => `/cake-box/${cake.id}/`),
     ...pizzas.map(pizza => `/pizza-box/${pizza.id}/`),
     ...products.map(product => `/products/${product.id}/`),

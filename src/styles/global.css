@@ -105,7 +105,7 @@ img, svg { max-width: 100%; }
   padding: 18px 0; border-bottom: 1px solid var(--line);
 }
 .mobile-nav .btn { margin-top: 20px; }
-.mobile-nav.open { display: flex; }
+.mobile-nav.open { display: flex; max-height: calc(100dvh - 120px); overflow-y: auto; }
 
 /* hero */
 .hero { padding: 64px var(--gutter) 96px; display: flex; gap: 64px; align-items: center; }
@@ -155,7 +155,7 @@ img, svg { max-width: 100%; }
 .marquee { height: 96px; background: var(--accent); color: var(--card); overflow: hidden; display: flex; align-items: center; }
 .marquee-track {
   display: flex; align-items: center; gap: 28px; padding-right: 28px; flex-shrink: 0; white-space: nowrap;
-  font: 600 34px var(--display); letter-spacing: -0.02em; animation: scroll 40s linear infinite;
+  font: 600 34px var(--display); letter-spacing: -0.02em; animation: scroll 44.77s linear infinite; /* Keep the original speed with the longer product list. */
 }
 .marquee-track svg { flex-shrink: 0; }
 @keyframes scroll { to { transform: translateX(-100%); } }
@@ -336,6 +336,7 @@ img, svg { max-width: 100%; }
 .field textarea { min-height: 112px; padding: 14px 16px; resize: vertical; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.check[hidden] { display: none; }
 .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
 .check label { font-size: 15px; font-weight: 500; }
 .form .btn { width: 100%; }
@@ -533,6 +534,20 @@ img, svg { max-width: 100%; }
 .bento .c-containers {background:#adc1a0;color:#191814;}
 .bento .c-burger p,.bento .c-rolls p,.bento .c-containers p {color:#373127;}
 .bento .collection-card .chips a {background:rgba(255,252,246,.7);}
+.bento .c-areca {
+  background: radial-gradient(ellipse at 78% 37%, #196e63, #0e5048 75%);
+  color: var(--card);
+}
+.c-areca .card-idx {color:#ffda96;}
+.c-areca p {color:inherit;}
+.c-areca .arrow-btn {background:var(--card);}
+.bento .c-areca .chips a {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,252,246,.55);
+}
+.bento .c-areca .chips a:hover {background:var(--card);color:#0e5048;}
+.c-areca :focus-visible {outline-color:var(--card);}
 @media(max-width:720px){.bento{grid-template-columns:1fr;}.bento .bakery-heading-row,.bento .pizza-heading-row{grid-template-columns:minmax(0,1fr) 140px;gap:16px;}.bento .bakery-heading-row .bakery-art-link,.bento .pizza-art-link{order:0;}.bento .card h3{font-size:28px;}.bento .bakery-heading-row .cake-render,.bento .pizza-art-link .pizza-art{max-width:140px;}}
 @media(max-width:360px){.bento .bakery-heading-row,.bento .pizza-heading-row{grid-template-columns:minmax(0,1fr) 110px;}.bento .card h3{font-size:25px;}}
 
@@ -564,6 +579,12 @@ img, svg { max-width: 100%; }
   .bento .bakery-heading-row .bakery-art-link,.bento .pizza-art-link,.bento .collection-heading-row .collection-render {width:100%;max-width:250px;justify-self:center;order:0;}
   .bento .bakery-heading-row .cake-render,.bento .pizza-art-link .pizza-art {max-width:250px;}
   .bento .collection-heading-row .collection-render img {max-height:230px;}
+}
+
+/* Keep the plate stack clear of the heading in narrow two-column cards. */
+.bento .c-areca .collection-heading-row .collection-render img {max-height:280px;}
+@media(min-width:441px){
+  .bento .c-areca .collection-heading-row {grid-template-columns:minmax(0,1fr) min(57%,280px);gap:16px;}
 }
 
 /* Wider compositions need more room than the single-box artwork. */

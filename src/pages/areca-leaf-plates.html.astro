@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import CollectionFilter from '../components/CollectionFilter.astro';
+import ArecaImage from '../components/ArecaImage.astro';
+import { areca, arecaGroups, arecaMinimum } from '../data/areca';
+import '../styles/cakes.css';
+---
+<Base title="Areca Leaf Plates & Bowls | Vaniga Packaging" description="Compare sizes and depths for round, square and rectangular areca leaf plates and a deep bowl. Request pricing for orders of 1,000 units or more.">
+  <Header />
+  <main id="top" class="cake-shell">
+    <nav class="cake-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#products">Products</a><span>/</span><span>Areca Leaf Plates</span></nav>
+    <section class="cake-intro">
+      <div><div class="eyebrow">THE TABLEWARE EDIT</div><h1>Areca Leaf Plates</h1></div>
+      <p>Choose a round, square or rectangular plate, or a deep bowl for sides. Compare dimensions below. Orders start at {arecaMinimum.toLocaleString('en-IN')} units per item.<small>Product images are AI-generated previews.</small></p>
+    </section>
+    <CollectionFilter groups={arecaGroups} total={areca.length} allLabel="All" />
+    <div class="cake-list">
+      {areca.map((item, i) => (
+        <article class="cake-item" data-group={item.group}>
+          <a href={item.href} class="cake-photo" aria-label={`View ${item.heading}`}><ArecaImage item={item} eager={i < 2} /></a>
+          <div>
+            <div class="eyebrow">{item.group}</div>
+            <h2><a href={item.href}>{item.heading}</a></h2>
+            <p class="cake-spec-preview">{item.dimensions}<br />Minimum order {item.moq.toLocaleString('en-IN')} units</p>
+            <a class="text-link" href={item.href}>Explore this {item.kind} <Icon name="arrow-up-right" size={16} /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <section class="cake-custom">
+      <div><h2>Which size suits your menu?</h2><p>Tell us what you’re serving and how many pieces you need.</p></div>
+      <a href="/?product=areca#quote" class="btn btn-accent">Enquire about Areca Leaf Plates <Icon name="arrow" /></a>
+    </section>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .cake-intro small { display:block; margin-top:8px; font-size:13px; }
+  .cake-item .cake-photo { background:white; padding:5px; }
+</style>
