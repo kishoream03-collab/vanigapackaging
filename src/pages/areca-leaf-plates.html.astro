@@ -14,7 +14,7 @@ import '../styles/cakes.css';
     <nav class="cake-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#products">Products</a><span>/</span><span>Areca Leaf Plates</span></nav>
     <section class="cake-intro">
       <div><div class="eyebrow">THE TABLEWARE EDIT</div><h1>Areca Leaf Plates</h1></div>
-      <p>Choose a round, square or rectangular plate, or a deep bowl for sides. Compare dimensions below. Orders start at {arecaMinimum.toLocaleString('en-IN')} units per item.<small>Product images are AI-generated previews.</small></p>
+      <p>Choose a round, square or rectangular plate, or a deep bowl for sides. Compare dimensions below. Orders start at {arecaMinimum.toLocaleString('en-IN')} units per item.</p>
     </section>
     <CollectionFilter groups={arecaGroups} total={areca.length} allLabel="All" />
     <div class="cake-list">
@@ -38,6 +38,5 @@ import '../styles/cakes.css';
   <Footer />
 </Base>
 <style>
-  .cake-intro small { display:block; margin-top:8px; font-size:13px; }
   .cake-item .cake-photo { background:white; padding:5px; }
 </style>
